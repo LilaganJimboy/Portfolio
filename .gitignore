@@ -1,0 +1,12 @@
+# Private configs & API keys
+opencode.json
+*.env
+*.env.local
+
+# Large thesis source docs
+*.docx
+*.pdf
+test_print.pdf
+check.js
+update_index.py
+ocr.ps1

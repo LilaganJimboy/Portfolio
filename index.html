@@ -436,23 +436,72 @@
 
     /* ━━━━━━━━━━ CERTIFICATIONS ━━━━━━━━━━ */
     #certifications { background: var(--bg); }
-    .certs-row { display: flex; gap: 24px; flex-wrap: wrap; }
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
     .cert-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px 28px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .cert-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .cert-preview-wrap {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      background: #081426;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .cert-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.3s;
+      display: block;
+    }
+    .cert-card:hover .cert-preview-img { transform: scale(1.03); }
+    .cert-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .cert-header {
       display: flex;
       align-items: center;
-      gap: 20px;
-      flex: 1;
-      min-width: 280px;
-      transition: border-color 0.2s;
+      gap: 12px;
+      margin-bottom: 12px;
     }
-    .cert-card:hover { border-color: var(--accent); }
-    .cert-badge { width: 56px; height: 56px; flex-shrink: 0; }
-    .cert-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-    .cert-issuer { font-size: 13px; color: var(--text-muted); }
+    .cert-badge { width: 34px; height: 34px; flex-shrink: 0; }
+    .cert-org-info { flex: 1; }
+    .cert-issuer { font-size: 12px; color: var(--accent); font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+    .cert-date { font-size: 11px; color: var(--text-muted); }
+    .cert-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 10px; line-height: 1.35; }
+    .cert-meta { font-size: 11.5px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; margin-bottom: 18px; margin-top: auto; }
+    .cert-view-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+    .cert-view-btn:hover {
+      background: var(--accent);
+      color: #0a1628;
+      border-color: var(--accent);
+      text-decoration: none;
+    }
 
     /* ━━━━━━━━━━ CONTACT ━━━━━━━━━━ */
     #contact { background: var(--bg2); }
@@ -581,28 +630,24 @@
       </div>
       <div class="about-highlights">
         <div class="highlight-card">
-          <div class="highlight-icon"></div>
           <div>
             <div class="highlight-title">Isabela State University</div>
             <div class="highlight-desc">B.S. Computer Science – Data Mining Track<br>Echague, Isabela · 2023 – Expected 2027</div>
           </div>
         </div>
         <div class="highlight-card">
-          <div class="highlight-icon"></div>
           <div>
             <div class="highlight-title">AI & Computer Vision</div>
             <div class="highlight-desc">SSD-MobileNetV2, ONNX Runtime Web, FPN-Lite, OpenCV, K-Means anchors, mAP evaluation</div>
           </div>
         </div>
         <div class="highlight-card">
-          <div class="highlight-icon"></div>
           <div>
             <div class="highlight-title">Full-Stack Web Development</div>
             <div class="highlight-desc">Python REST APIs, SQLite + MySQL, JavaScript ES6+, RBAC, responsive HTML/CSS</div>
           </div>
         </div>
         <div class="highlight-card">
-          <div class="highlight-icon"></div>
           <div>
             <div class="highlight-title">Currently Available For</div>
             <div class="highlight-desc">OJT / Internship · Entry-Level Roles · Collaboration on open-source projects</div>
@@ -661,24 +706,61 @@
         </div>
       </div>
     </div>
+    <!-- CANEAT -->
+    <div class="project-card reverse fade-in">
+      <div class="project-screenshots">
+        <img src="caneat/pos_ui.png" alt="CANEAT POS Interface" class="span2">
+        <img src="caneat/inventory_ui.png" alt="Inventory Management">
+        <img src="caneat/forecast_chart.png" alt="Demand Forecasting Chart">
+      </div>
+      <div class="project-info">
+        <div class="project-label">Academic Capstone · 2024–2025</div>
+        <h3 class="project-title">CANEAT — Canteen POS &amp; Inventory Management</h3>
+        <p class="project-desc">
+          Automated point-of-sale and inventory platform developed for ISU Echague campus canteens. Incorporates Holt-Winters triple exponential smoothing demand forecasting, real-time stock deduction, sales reporting, and UAT validation with university canteen staff.
+        </p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">POS</div>
+            <div class="metric-desc">Real-Time Sync</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">Holt-Winters</div>
+            <div class="metric-desc">Forecasting</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">UAT</div>
+            <div class="metric-desc">Staff Tested</div>
+          </div>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-tag">React.js</span>
+          <span class="tech-tag">Express.js</span>
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">Holt-Winters</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">REST APIs</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/RedBarn25/CANEAT" target="_blank" class="link-btn">GitHub</a>
+        </div>
+      </div>
+    </div>
 
     <!-- Lab projects -->
     <div class="section-label fade-in" style="margin-top:48px;">// academic work</div>
     <div class="mini-projects fade-in">
       <div class="mini-card">
-        <div class="mini-icon">🔤</div>
-        <div class="mini-title">RegEx & OOP Laboratory</div>
+        <div class="mini-title">RegEx &amp; OOP Laboratory</div>
         <div class="mini-desc">Pattern-matching utilities and OOP design patterns in Python and Java — inheritance, polymorphism, encapsulation, regex tokenization, greedy/lazy quantifiers, lookaheads, and unit tests.</div>
         <a href="https://github.com/LilaganJimboy/Lilagan-RegEx-OOP" target="_blank" class="mini-link">View on GitHub ↗</a>
       </div>
       <div class="mini-card">
-        <div class="mini-icon">📊</div>
         <div class="mini-title">ML Activity Labs (MLabAct)</div>
         <div class="mini-desc">Series of supervised and unsupervised learning labs: linear regression, k-NN, k-Means clustering, decision trees, and confusion matrix evaluation using NumPy, Pandas, and scikit-learn.</div>
         <a href="https://github.com/LilaganJimboy/MLabAct" target="_blank" class="mini-link">View on GitHub ↗</a>
       </div>
       <div class="mini-card">
-        <div class="mini-icon">⚡</div>
         <div class="mini-title">Argument Laboratory</div>
         <div class="mini-desc">Exercises on logical argumentation, formal proof structures, and propositional logic — bridging mathematical foundations with computational problem solving.</div>
         <a href="https://github.com/LilaganJimboy/Lilagan-Jimboy-S-Argument-Lab" target="_blank" class="mini-link">View on GitHub ↗</a>
@@ -694,7 +776,6 @@
     <h2 class="section-title fade-in">Technical <span>Skills</span></h2>
     <div class="skills-grid fade-in">
       <div class="skill-group">
-        <div class="skill-group-icon"></div>
         <div class="skill-group-title">Languages</div>
         <div class="skill-items-list">
           <span class="skill-pill">Python</span>
@@ -707,8 +788,7 @@
         </div>
       </div>
       <div class="skill-group">
-        <div class="skill-group-icon">👁️</div>
-        <div class="skill-group-title">AI & Computer Vision</div>
+        <div class="skill-group-title">AI &amp; Computer Vision</div>
         <div class="skill-items-list">
           <span class="skill-pill">SSD-MobileNetV2</span>
           <span class="skill-pill">ONNX Runtime Web</span>
@@ -719,9 +799,10 @@
         </div>
       </div>
       <div class="skill-group">
-        <div class="skill-group-icon">🌐</div>
-        <div class="skill-group-title">Web & Backend</div>
+        <div class="skill-group-title">Web &amp; Backend</div>
         <div class="skill-items-list">
+          <span class="skill-pill">React.js</span>
+          <span class="skill-pill">Express.js</span>
           <span class="skill-pill">Python HTTP Server</span>
           <span class="skill-pill">REST APIs</span>
           <span class="skill-pill">RBAC</span>
@@ -730,7 +811,6 @@
         </div>
       </div>
       <div class="skill-group">
-        <div class="skill-group-icon">🗄️</div>
         <div class="skill-group-title">Databases</div>
         <div class="skill-items-list">
           <span class="skill-pill">SQLite</span>
@@ -741,20 +821,19 @@
         </div>
       </div>
       <div class="skill-group">
-        <div class="skill-group-icon">📈</div>
-        <div class="skill-group-title">Data Mining</div>
+        <div class="skill-group-title">Data Mining &amp; Analytics</div>
         <div class="skill-items-list">
           <span class="skill-pill">NumPy</span>
           <span class="skill-pill">Pandas</span>
           <span class="skill-pill">scikit-learn</span>
+          <span class="skill-pill">Holt-Winters Forecasting</span>
           <span class="skill-pill">Precision/Recall</span>
           <span class="skill-pill">F1 / mAP</span>
           <span class="skill-pill">Clustering</span>
         </div>
       </div>
       <div class="skill-group">
-        <div class="skill-group-icon">🛠️</div>
-        <div class="skill-group-title">Tools & Workflow</div>
+        <div class="skill-group-title">Tools &amp; Workflow</div>
         <div class="skill-items-list">
           <span class="skill-pill">Git</span>
           <span class="skill-pill">GitHub</span>
@@ -773,19 +852,58 @@
   <div class="container">
     <div class="section-label fade-in">// credentials</div>
     <h2 class="section-title fade-in">Certifi<span>cations</span></h2>
-    <div class="certs-row fade-in">
+    <div class="certs-grid fade-in">
       <div class="cert-card">
-        <img class="cert-badge" src="certifications/huawei-medal.svg" alt="Huawei ICT Badge">
-        <div>
-          <div class="cert-title">Overview of Artificial Intelligence</div>
-          <div class="cert-issuer">Huawei ICT Academy</div>
+        <div class="cert-preview-wrap">
+          <img class="cert-preview-img" src="certifications/huawei-ai-basics-cra.png" alt="AI Basics: Overview of AI (CRA Training Program) Certificate">
+        </div>
+        <div class="cert-body">
+          <div class="cert-header">
+            <img class="cert-badge" src="certifications/huawei-medal.svg" alt="Huawei Badge">
+            <div class="cert-org-info">
+              <div class="cert-issuer">Huawei ICT Academy</div>
+              <div class="cert-date">Dec 21, 2024</div>
+            </div>
+          </div>
+          <div class="cert-title">AI Basics: Overview of AI (CRA Training Program)</div>
+          <div class="cert-meta">Credential ID: RA20241221007349</div>
+          <a href="certifications/huawei-ai-basics-cra.png" target="_blank" class="cert-view-btn">View Certificate ↗</a>
         </div>
       </div>
+
       <div class="cert-card">
-        <img class="cert-badge" src="certifications/huawei-medal.svg" alt="Huawei ICT Badge">
-        <div>
+        <div class="cert-preview-wrap">
+          <img class="cert-preview-img" src="certifications/huawei-ai-basics.png" alt="AI Basics: Overview of AI Certificate">
+        </div>
+        <div class="cert-body">
+          <div class="cert-header">
+            <img class="cert-badge" src="certifications/huawei-medal.svg" alt="Huawei Badge">
+            <div class="cert-org-info">
+              <div class="cert-issuer">Huawei ICT Academy</div>
+              <div class="cert-date">Dec 21, 2024</div>
+            </div>
+          </div>
+          <div class="cert-title">AI Basics: Overview of AI</div>
+          <div class="cert-meta">Credential ID: 20241221009885</div>
+          <a href="certifications/huawei-ai-basics.png" target="_blank" class="cert-view-btn">View Certificate ↗</a>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-preview-wrap">
+          <img class="cert-preview-img" src="certifications/huawei-python-basics.png" alt="Python Programming Basics Certificate">
+        </div>
+        <div class="cert-body">
+          <div class="cert-header">
+            <img class="cert-badge" src="certifications/huawei-medal.svg" alt="Huawei Badge">
+            <div class="cert-org-info">
+              <div class="cert-issuer">Huawei Talent Online</div>
+              <div class="cert-date">Dec 21, 2024</div>
+            </div>
+          </div>
           <div class="cert-title">Python Programming Basics</div>
-          <div class="cert-issuer">Huawei ICT Academy</div>
+          <div class="cert-meta">ICT Talent Partner Development Dept</div>
+          <a href="certifications/huawei-python-basics.png" target="_blank" class="cert-view-btn">View Certificate ↗</a>
         </div>
       </div>
     </div>
